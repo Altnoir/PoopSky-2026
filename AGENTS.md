@@ -1,6 +1,6 @@
 # PoopSky 开发指南
 
-PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，约 190 个模组）。整合包自己的玩法内容写在 KubeJS 脚本、资源和数据包里，任务用 FTB Quests，枪械用 TaCZ。没有编译步骤，改完进游戏重载验证。具体版本以 `mods/` 里实际的 jar 和 `minecraftinstance.json` 为准。
+PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，约 190 个模组）。整合包自己的玩法内容写在 KubeJS 脚本、资源和数据包里，任务用 FTB Quests，枪械用 TaCZ。没有编译步骤，改完进游戏重载验证。具体版本以 `mods/` 里实际的 jar 和本机的 `minecraftinstance.json` 为准。
 
 ## 项目入口
 
@@ -16,7 +16,7 @@ PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，�
 | `config/ftbquests/quests/` | FTB 任务：`data.snbt`、`chapter_groups.snbt`、`chapters/*.snbt`、`reward_tables/*.snbt`、`lang/*.snbt` |
 | `tacz/` | `空中厕所特供.zip` 是自建枪包，受跟踪；`tacz_default_gun/` 是 TaCZ 导出的默认枪包，与 `.export-state.json`、`tacz_backup/` 一样不入库 |
 | `shaderpacks/`、`resourcepacks/` | 第三方光影与资源包。`shaderpacks/` 是本机文件，不入库；`resourcepacks/` 的两个包受跟踪 |
-| `config/`、`defaultconfigs/`、`configureddefaults/` | 各模组配置；`defaultconfigs/` 为空，`configureddefaults/` 只有 README |
+| `config/`、`defaultconfigs/`、`configureddefaults/` | 各模组配置；`defaultconfigs/` 为空。`configureddefaults/` 是 ConfiguredDefaults 的默认模板目录，受跟踪：游戏启动时只把本机缺失的文件复制过去，不会覆盖已有文件 |
 | `mods/` | 全部模组 jar，随仓库跟踪 |
 | `.probe/`、`.vscode/`、`.github/agents/` | 本机工具产物（ProbeJS 类型声明、代码片段、Copilot 子代理），已被 `.gitignore` 忽略 |
 
@@ -65,8 +65,9 @@ PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，�
 ## 配置与仓库状态
 
 - `config/` 下绝大多数是模组自动生成的 TOML/JSON，随仓库跟踪；运行游戏会改写、删除或新增其中的文件（`-1.toml.bak`、`*-1.toml` 等都是运行时产物）。`*.bak` 备份和 `config/yes_steve_model/cache/` 已忽略，不要手工入库。不要把工作区里已有的改动当成自己的改动，也不要格式化或批量重排配置。
-- 以下内容只存在于本机磁盘，被 `.gitignore` 忽略、不随仓库分发：本机运行期文件（`options.txt`、`emi.json`、`command_history.txt`、`hec_cape.json`、`imgui.ini`、`patchouli_data.json`、`kubejs/config/web_server.json`）和第三方大体积资源（`shaderpacks/`、`tacz/tacz_default_gun/`、`tacz/.export-state.json`）。换机器或重新 clone 后由游戏、光影包、枪包重新生成。`data/` 规则只匹配根目录，`datapacks/poopsky-datapack/data/` 与 `kubejs/data/` 照常入库。
-- `mods/`（含 `mods/.connector/`）和 `minecraftinstance.json` 受跟踪。无关任务里不要增删、升级模组或改加载器版本。
+- 有两类文件每次启动都会变，但变化没有配置意义：`config/iris.properties`、`config/packetfixer.properties` 只重写 Java properties 的 `#Thu ...` 自动时间戳注释；`minecraftinstance.json` 是 CurseForge 实例元数据（含本机绝对路径），启动更新 `lastPlayed`。它们已被 `.gitignore` 忽略，不再跟踪，不要重新 `git add`。Iris 与 Packet Fixer 的有效默认值放在受跟踪的 `configureddefaults/config/` 模板里，模板不写时间戳注释；改这两项配置时改模板，本机文件由 ConfiguredDefaults 在缺失时复制（已有文件不会被覆盖）。以后若发现别的文件每次启动只改时间戳或运行记录，同样按“本机文件忽略、需要的默认值进模板”处理，不要提交时间戳噪音。
+- 以下内容只存在于本机磁盘，被 `.gitignore` 忽略、不随仓库分发：本机运行期文件（`options.txt`、`emi.json`、`command_history.txt`、`hec_cape.json`、`imgui.ini`、`patchouli_data.json`、`kubejs/config/web_server.json`、上述两个 `.properties` 与 `minecraftinstance.json`）和第三方大体积资源（`shaderpacks/`、`tacz/tacz_default_gun/`、`tacz/.export-state.json`）。换机器或重新 clone 后由游戏、CurseForge、光影包、枪包重新生成或由模板补齐。`data/` 规则只匹配根目录，`datapacks/poopsky-datapack/data/` 与 `kubejs/data/` 照常入库。
+- `mods/`（含 `mods/.connector/`）受跟踪，`minecraftinstance.json` 不再跟踪。无关任务里不要增删、升级模组或改加载器版本。
 - 禁止 `git checkout -- .`、`git reset --hard`、`git clean` 这类整体操作，只暂存和提交明确改过的路径。
 - 当前 `mods/` 里没有 ProjectE，但 `recipe.js` 还留着 `projecte:transmutation_table` 的配方改写，`kubejs/config/probe-settings.json` 的 `fullScanMods` 还列着 `kubejsprojecte`。以实际加载的 jar 为准，这类残留引用不代表模组可用。
 

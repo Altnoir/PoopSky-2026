@@ -6,7 +6,6 @@
 
 blueprints/
 cache/
-configureddefaults/
 downloads/
 defaultconfigs/
 crash-reports/
@@ -42,6 +41,11 @@ usernamecache.json
 options.txt
 command_history.txt
 kubejs/config/web_server.json
+# CurseForge 实例元数据：含本机绝对路径，启动即更新 lastPlayed
+minecraftinstance.json
+# Java properties 每次启动只重写自动时间戳注释；可分发默认值放在 configureddefaults/config/
+config/iris.properties
+config/packetfixer.properties
 
 # 第三方大体积资源（由光影包 / TaCZ 自行分发或导出，不入库）
 shaderpacks/
