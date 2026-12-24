@@ -1,0 +1,11 @@
+#Enable OptiFine-style emissive overlay layers.
+#For every block texture <name>, an extra fullbright layer is drawn from <name> + suffix
+#(example: minecraft:block/iron_ore -> minecraft:block/iron_ore_e, draw only the glowing pixels there).
+#Applies immediately: disabling rebuilds chunks, enabling reloads client resources automatically.
+emissiveLayer = false
+#Suffix of the emissive overlay texture. OptiFine uses "_e".
+#Empty string disables the feature. Changing the suffix while enabled reloads client resources.
+emissiveSuffix = "_e"
+#Skip emissive overlays for these textures / namespaces (prefix match on the base texture id).
+#Examples: "minecraft:block/iron_ore" (single texture), "minecraft:block/" (all vanilla block textures), "create:" (whole namespace).
+emissiveExclude = []

@@ -1,0 +1,6 @@
+#Maximum efficiency of in world recipes
+# Default: 64
+# Range: 1 ~ 128
+in_world_recipe_max_efficiency = 64
+#Debug: ItemBatchPlan keeps defensive copies of the lists it retains, and fails when one of them is modified
+validate_item_batch_plan = false

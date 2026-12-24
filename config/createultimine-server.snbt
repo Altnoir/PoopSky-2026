@@ -1,0 +1,40 @@
+# Server-specific configuration for Create Ultimine
+# This file is meant for server administrators to control user behaviour.
+
+{
+	features: {
+		# Right-click on the copycat blocks with the held material to apply onto
+		# Default: true
+		copycat_application: true
+		manual_applications: {
+			"createprism:item_application/train_glass_casing": true
+			"create:item_application/brass_casing_from_log": true
+			"create:item_application/bound_cardboard_inworld": true
+			"create:item_application/railway_casing": true
+			"createprism:item_application/copper_glass_casing": true
+			"createprism:item_application/brass_glass_casing": true
+			"create:item_application/copper_casing_from_log": true
+			"createprism:item_application/andesite_glass_scaffolding": true
+			"createprism:item_application/train_illumination_casing_brass": true
+			"create:item_application/andesite_casing_from_wood": true
+			"createprism:item_application/copper_glass_scaffolding": true
+			"createprism:item_application/train_illumination_casing": true
+			"createprism:item_application/copper_illumination_casing": true
+			"createprism:item_application/train_clear_glass_casing_brass": true
+			"create:item_application/copper_casing_from_wood": true
+			"createprism:item_application/brass_glass_scaffolding": true
+			"create:item_application/brass_casing_from_wood": true
+			"createprism:item_application/brass_illumination_casing": true
+			"createprism:item_application/steel_glass_casing": true
+			"create:item_application/andesite_casing_from_log": true
+			"createprism:item_application/steel_tinted_glass_casing": true
+			"createprism:item_application/andesite_illumination_casing": true
+			"bits_n_bobs:item_application/chain_pulley_from_rope_pulley": true
+			"createprism:item_application/andesite_glass_casing": true
+		}
+		
+		# Right-click with an wrench with the Ultimine key held to interact blocks (e.g. rotate, breaking)
+		# Default: true
+		right_click_wrench: true
+	}
+}

@@ -1,0 +1,7 @@
+#通用配置
+["Common Config"]
+	#用剪刀从成熟茶树采收茶叶，或破坏（砍掉）成熟茶树时，额外掉落一颗茶果的概率.
+	#Probability (0.0 - 1.0) that harvesting tea leaves from a mature tea shrub with shears, or breaking a mature tea shrub, also drops a tea berry.
+	# Default: 0.08
+	# Range: 0.0 ~ 1.0
+	teaBerriesDropChance = 0.08
