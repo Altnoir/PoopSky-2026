@@ -14,7 +14,7 @@ PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，�
 | `kubejs/config/` | KubeJS 与 ProbeJS 配置 |
 | `datapacks/poopsky-datapack/` | 全局数据包：`minecraft:sky_lands` 维度、维度类型、噪声设置与密度函数 |
 | `config/ftbquests/quests/` | FTB 任务：`data.snbt`、`chapter_groups.snbt`、`chapters/*.snbt`、`reward_tables/*.snbt`、`lang/*.snbt` |
-| `tacz/` | `空中厕所特供.zip` 是自建枪包，受跟踪；`tacz_default_gun/` 是 TaCZ 导出的默认枪包，与 `.export-state.json`、`tacz_backup/` 一样不入库 |
+| `tacz/` | 只保留官方默认枪包 `tacz_default_gun/`（TaCZ 导出的默认包，本机文件不入库）及其导出状态 `.export-state.json`（不入库）；自建枪包与 `tacz_backup/` 已清理 |
 | `shaderpacks/`、`resourcepacks/` | 第三方光影与资源包。`shaderpacks/` 是本机文件，不入库；`resourcepacks/` 的两个包受跟踪 |
 | `config/`、`defaultconfigs/`、`configureddefaults/` | 各模组配置；`defaultconfigs/` 为空。`configureddefaults/` 是 ConfiguredDefaults 的默认模板目录，受跟踪：游戏启动时只把本机缺失的文件复制过去，不会覆盖已有文件 |
 | `mods/` | 全部模组 jar，随仓库跟踪 |
@@ -54,7 +54,7 @@ PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，�
 - 配方改 `tacz.js` 的 `ServerEvents.recipes`：`event.remove({ id: "tacz:gun/aa12" })` 删除；`event.custom({ type: "tacz:gun_smith_table_crafting", materials: [...], result: {...} }).id("tacz:gun/deagle")` 覆盖。`materials[].item` 可写 `{ item: "物品 id" }` 或 `{ tag: "标签 id" }`；`result.type` 为 `gun` 或 `ammo`。
 - 枪械和配件数据用同一文件里的 `TaCZServerEvents.gunDataLoad` / `attachmentDataLoad`：`JSON.parse(event.getStdJson())` 改字段后 `event.setJson(JSON.stringify(json))` 写回。事件 id 形如 `tacz:p90_data`、`tacz:deagle_golden_data`、`tacz:muzzle_brake_cthulhu_data`。配件数据加载优先级比启动端同名事件高。
 - 当前 `tacz.js` 里是一组示例式改动（苹果换 deagle、P90 弹匣 123、黄金 deagle 伤害 999、克苏鲁制退器后坐力 ×10），动数值前先确认哪些是要保留的。
-- 默认枪包本体在 `tacz/tacz_default_gun`：`data/tacz/` 是配方与数据，`assets/tacz/` 是资源，`compat_1_21_1/` 是 1.21.1 的覆盖层。它在磁盘上、游戏照常加载，但已被 `.gitignore` 忽略，改动只留在本机。改包内数据前先看脚本里是否已经用 `TaCZServerEvents` 改过同一 id，避免两处冲突；要长期保留的枪包改动应写进脚本或自建枪包 `tacz/空中厕所特供.zip`。
+- 枪包只保留官方默认包，本体在 `tacz/tacz_default_gun`：`gunpack.meta.json` 的命名空间是 `tacz`，`data/tacz/` 是配方与数据，`assets/tacz/` 是资源，`compat_1_21_1/` 是 1.21.1 的覆盖层。它在磁盘上、游戏照常加载，但已被 `.gitignore` 忽略，改动只留在本机。自建枪包 `空中厕所特供.zip`（`poop_armorer`）已移除，`kubejs/server_scripts/tacz.js` 只改官方 `tacz:` 配方和数据，不依赖自建包。改包内数据前先看脚本里是否已经用 `TaCZServerEvents` 改过同一 id，避免两处冲突；要长期保留的枪包改动写进 `kubejs/server_scripts/tacz.js`。
 
 ## 任务与数据包
 
@@ -66,7 +66,8 @@ PoopSky 2026 是 Minecraft 1.21.1 的 NeoForge 整合包（NeoForge 21.1.268，�
 
 - `config/` 下绝大多数是模组自动生成的 TOML/JSON，随仓库跟踪；运行游戏会改写、删除或新增其中的文件（`-1.toml.bak`、`*-1.toml` 等都是运行时产物）。`*.bak` 备份和 `config/yes_steve_model/cache/` 已忽略，不要手工入库。不要把工作区里已有的改动当成自己的改动，也不要格式化或批量重排配置。
 - 有两类文件每次启动都会变，但变化没有配置意义：`config/iris.properties`、`config/packetfixer.properties` 只重写 Java properties 的 `#Thu ...` 自动时间戳注释；`minecraftinstance.json` 是 CurseForge 实例元数据（含本机绝对路径），启动更新 `lastPlayed`。它们已被 `.gitignore` 忽略，不再跟踪，不要重新 `git add`。Iris 与 Packet Fixer 的有效默认值放在受跟踪的 `configureddefaults/config/` 模板里，模板不写时间戳注释；改这两项配置时改模板，本机文件由 ConfiguredDefaults 在缺失时复制（已有文件不会被覆盖）。以后若发现别的文件每次启动只改时间戳或运行记录，同样按“本机文件忽略、需要的默认值进模板”处理，不要提交时间戳噪音。
-- 以下内容只存在于本机磁盘，被 `.gitignore` 忽略、不随仓库分发：本机运行期文件（`options.txt`、`emi.json`、`command_history.txt`、`hec_cape.json`、`imgui.ini`、`patchouli_data.json`、`kubejs/config/web_server.json`、上述两个 `.properties` 与 `minecraftinstance.json`）和第三方大体积资源（`shaderpacks/`、`tacz/tacz_default_gun/`、`tacz/.export-state.json`）。换机器或重新 clone 后由游戏、CurseForge、光影包、枪包重新生成或由模板补齐。`data/` 规则只匹配根目录，`datapacks/poopsky-datapack/data/` 与 `kubejs/data/` 照常入库。
+- `config/thaumaturge/aspect_index.json` 是 Thaumaturge 扫描当前实例的物品与配方后生成的索引缓存，可重建；移除模组后里面会残留旧命名空间。它已被忽略并按本机缓存处理，不要手改或提交，删掉后下次启动会重新生成。
+- 以下内容只存在于本机磁盘，被 `.gitignore` 忽略、不随仓库分发：本机运行期文件（`options.txt`、`emi.json`、`command_history.txt`、`hec_cape.json`、`imgui.ini`、`patchouli_data.json`、`kubejs/config/web_server.json`、上述两个 `.properties`、`minecraftinstance.json`、`config/thaumaturge/aspect_index.json`）和第三方大体积资源（`shaderpacks/`、`tacz/tacz_default_gun/`、`tacz/.export-state.json`）。换机器或重新 clone 后由游戏、CurseForge、光影包、枪包重新生成或由模板补齐。`data/` 规则只匹配根目录，`datapacks/poopsky-datapack/data/` 与 `kubejs/data/` 照常入库。
 - `mods/`（含 `mods/.connector/`）受跟踪，`minecraftinstance.json` 不再跟踪。无关任务里不要增删、升级模组或改加载器版本。
 - 禁止 `git checkout -- .`、`git reset --hard`、`git clean` 这类整体操作，只暂存和提交明确改过的路径。
 - 当前 `mods/` 里没有 ProjectE，但 `recipe.js` 还留着 `projecte:transmutation_table` 的配方改写，`kubejs/config/probe-settings.json` 的 `fullScanMods` 还列着 `kubejsprojecte`。以实际加载的 jar 为准，这类残留引用不代表模组可用。

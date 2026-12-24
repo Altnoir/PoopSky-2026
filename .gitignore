@@ -46,6 +46,8 @@ minecraftinstance.json
 # Java properties 每次启动只重写自动时间戳注释；可分发默认值放在 configureddefaults/config/
 config/iris.properties
 config/packetfixer.properties
+# Thaumaturge 扫描当前实例生成的可重建索引，会残留已移除模组的命名空间
+config/thaumaturge/aspect_index.json
 
 # 第三方大体积资源（由光影包 / TaCZ 自行分发或导出，不入库）
 shaderpacks/
